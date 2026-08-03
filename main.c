@@ -20,6 +20,31 @@ static jsval_t js_print(struct js *js,jsval_t *args,int nargs){
   return js_mkundef();
 }
 
+static jsval_t js_getchar(struct js *js,jsval_t *args,int nargs){
+  (void)args;
+  return nargs?js_mkerr(js,"getchar expects 0 args"):js_mknum(getchar());
+}
+
+static jsval_t js_getchar_nonblock(struct js *js,jsval_t *args,int nargs){
+  (void)args;
+  return nargs?js_mkerr(js,"getchar_nonblock expects 0 args")
+              :js_mknum(getchar_nonblock());
+}
+
+static jsval_t js_putchar(struct js *js,jsval_t *args,int nargs){
+  if(!js_chkargs(args,nargs,"d"))
+    return js_mkerr(js,"putchar expects 1 number");
+  putchar((char)js_getnum(args[0]));
+  return js_mkundef();
+}
+
+static jsval_t js_msleep(struct js *js,jsval_t *args,int nargs){
+  if(!js_chkargs(args,nargs,"d"))
+    return js_mkerr(js,"msleep expects 1 number");
+  msleep((int)js_getnum(args[0]));
+  return js_mkundef();
+}
+
 static jsval_t js_exit(struct js *js,jsval_t *args,int nargs){
   (void)args;
   if(nargs)return js_mkerr(js,"exit expects 0 args");
@@ -48,6 +73,11 @@ void main(void){
   struct js *js=js_create(memory,sizeof(memory));
 #define SET(name,function) js_set(js,js_glob(js),name,js_mkfun(function))
   SET("print",js_print);
+  SET("getchar",js_getchar);
+  SET("getchar_nonblock",js_getchar_nonblock);
+  SET("putchar",js_putchar);
+  SET("msleep",js_msleep);
+  SET("exit",js_exit);
 #undef SET
   jsval_t result=js_eval(js,(char *)gengo_js,gengo_js_len);
   if(js_type(result)==JS_ERR){
