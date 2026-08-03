@@ -1,5 +1,7 @@
 #!/bin/bash
 set -xue
+xxd -i gengo.js > gengo.h
+xxd -i shell.gengo > shell.h
 QEMU=qemu-system-riscv64
 CC="$(brew --prefix llvm)/bin/clang"
 CFLAGS='-std=c11 -O2 -g3 -Wall -Wextra --target=riscv64-unknown-elf -march=rv64imafd -mabi=lp64d -mcmodel=medany -fuse-ld=lld -fno-stack-protector -ffreestanding -nostdlib'
