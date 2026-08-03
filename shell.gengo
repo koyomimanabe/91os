@@ -1,8 +1,6 @@
 print "===================================";
 print "  ROCKET LAUNCH COUNTDOWN";
 print "===================================";
-frames = ["ROCKET     ", " ROCKET    ", "  ROCKET   ", "   ROCKET  ", "    ROCKET ", "     ROCKET"];
-messages = ["Ignition sequence start", "Engine ignition", "Lift off!"];
 count = 5;
 while (count > 0) {
     print count;
@@ -15,17 +13,12 @@ while (count > 0) {
     count = count - 1;
 }
 print "*** LAUNCH ***";
-i = 0;
-while (i < frames.length) {
-    print frames[i];
-    msleep 150;
-    i = i + 1;
-}
-j = 0;
-while (j < messages.length) {
-    print messages[j];
-    msleep 200;
-    j = j + 1;
+faces = ["😴", "😐", "🙂", "😃", "('◉^◉')"];
+i = faces.length - 1;
+while (i >= 0) {
+    print faces[i];
+    msleep 300;
+    i = i - 1;
 }
 print "===================================";
 print " Mission success! Welcome to Gengo REPL";
