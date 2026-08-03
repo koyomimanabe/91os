@@ -1,5 +1,5 @@
 #include "libc.h"
 
 void main(void) {
-    printf("Hello my OS!\n");
+    printf("1 + 2 = %d\n", 3);
 }
